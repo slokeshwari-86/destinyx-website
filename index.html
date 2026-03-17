@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESTINYX 2026 | Multi-Page Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --dark: #0a0a0b;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--dark); color: white; overflow-x: hidden; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%;
+            background: rgba(10, 10, 11, 0.8); backdrop-filter: blur(15px);
+            padding: 15px 40px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; }
+        .logo span { color: var(--primary); }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-size: 0.9rem; cursor: pointer; }
+
+        /* Page Management: Sections hide/show based on active class */
+        .page { display: none; padding-top: 120px; min-height: 100vh; }
+        .page.active { display: block; }
+
+        /* Ambassador Banner */
+        .hero-banner {
+            display: flex; align-items: center; gap: 40px; padding: 50px 10%;
+            background: linear-gradient(to right, #1a1a1d, var(--dark));
+            border-radius: 30px; margin: 0 5%;
+        }
+        .ambassador-pic { width: 250px; border-radius: 20px; border: 3px solid var(--primary); }
+
+        /* Package Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; padding: 40px 10%; }
+        .card { background: var(--glass); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-body { padding: 20px; }
+
+        /* Multi-Step Form */
+        .booking-card { max-width: 600px; margin: 40px auto; background: var(--glass); padding: 40px; border-radius: 30px; border: 1px solid var(--primary); }
+        .step { display: none; }
+        .step.active { display: block; }
+        input, select { width: 100%; padding: 15px; margin: 15px 0; border-radius: 10px; background: #1a1a1c; border: 1px solid #333; color: white; }
+        .btn { background: var(--primary); color: black; padding: 12px 30px; border-radius: 50px; font-weight: 800; cursor: pointer; border: none; }
+
+        .progress-bar { height: 6px; background: #222; margin-bottom: 30px; border-radius: 10px; overflow: hidden; }
+        .fill { height: 100%; background: var(--primary); width: 33%; transition: 0.5s; }
+        .text-gradient {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+}
+        
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DESTINY<span>X</span></div>
+        <div class="nav-links">
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('packages')">50+ Destinations</a>
+            <a onclick="showPage('booking')">Book Now</a>
+        </div>
+    </nav>
+
+    <section id="home" class="page active">
+        <div class="hero-banner">
+            <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=800" class="ambassador-pic" alt="Flight Takeoff">
+            <div>
+                <h1 style="font-size: 3rem;">Travel with <span class="text-gradient" style="color:var(--primary)">Confidence</span></h1>
+                <p>"I choose DestinyX for their unmatched budget packages and luxury service."</p>
+                <button class="btn" style="margin-top:20px" onclick="showPage('packages')">Explore 50+ Packages</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="page">
+        <h1 style="text-align: center;">World <span style="color:var(--primary)">Catalog</span></h1>
+        <div class="grid" id="packageGrid">
+            </div>
+    </section>
+
+    <section id="booking" class="page">
+        <div class="booking-card">
+            <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+            
+            <form id="bookingForm">
+                <div class="step active" id="step1">
+                    <h2>Step 1: Choose Journey</h2>
+                    <select required>
+                        <option value="">Select a Destination</option>
+                        <option>Dubai - Gold City</option>
+                        <option>Paris - City of Light</option>
+                        <option>Bali - Island Paradise</option>
+                    </select>
+                    <input type="date" required>
+                    <button type="button" class="btn" onclick="nextStep(2)">Next: My Details</button>
+                </div>
+
+                <div class="step" id="step2">
+                    <h2>Step 2: Traveler Info</h2>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <button type="button" onclick="nextStep(1)" style="background:none; color:white; border:none; cursor:pointer;">Back</button>
+                    <button type="button" class="btn" onclick="nextStep(3)">Next: Preferences</button>
+                </div>
+
+                <div class="step" id="step3">
+                    <h2>Step 3: Finish Booking</h2>
+                    <p>Select your hotel preference:</p>
+                    <select>
+                        <option>Standard (Budget Friendly)</option>
+                        <option>Deluxe (Value for Money)</option>
+                        <option>Luxury (Premier Experience)</option>
+                    </select>
+                    <button type="button" onclick="nextStep(2)" style="background:none; color:white; border:none; cursor:pointer;">Back</button>
+                    <button type="submit" class="btn">Confirm & Book</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // 1. Page Navigation Logic
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // 2. 50+ Destinations Database
+        const destinations = [
+            { name: "Dubai", price: "₹45,000", img: "https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=800" },
+            { name: "Paris", price: "₹75,000", img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400" },
+            { name: "Bali", price: "₹35,000", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400" },
+            { name: "Switzerland", price: "₹95,000", img: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=400" },
+            { name: "Japan", price: "₹82,000", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400" },
+            { name: "Maldives", price: "₹50,000", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=400" }
+            // You can easily copy-paste and add more objects here to reach 50
+        ];
+
+        const grid = document.getElementById('packageGrid');
+        destinations.forEach(dest => {
+            grid.innerHTML += `
+                <div class="card">
+                    <img src="${dest.img}" alt="${dest.name}">
+                    <div class="card-body">
+                        <h3>${dest.name}</h3>
+                        <p style="color:var(--primary); font-weight:800; margin: 10px 0;">Starting ${dest.price}</p>
+                        <button class="btn" onclick="showPage('booking')">Book Now</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        // 3. Multi-Step Form Logic
+        function nextStep(stepNum) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + stepNum).classList.add('active');
+            
+            // Update Progress Bar
+            const fill = document.getElementById('progressFill');
+            if(stepNum === 1) fill.style.width = "33%";
+            if(stepNum === 2) fill.style.width = "66%";
+            if(stepNum === 3) fill.style.width = "100%";
+        }
+
+        // Final Submit
+        document.getElementById('bookingForm').onsubmit = (e) => {
+            e.preventDefault();
+            alert("Booking Request Sent! Our team will contact you shortly.");
+            showPage('home');
+        };
+    </script>
+</body>
+</html>
